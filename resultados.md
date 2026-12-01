@@ -139,6 +139,7 @@ El barrido usa el agente de balance ya entrenado alrededor de la base del simula
 Para cuantificar la robustez del *swing-up*, el ensayo debe iniciar con el péndulo colgante y registrar el instante en que el supervisor transfiere el control. Los indicadores son la proporción de episodios que alcanzan la región de captura, el tiempo hasta la captura, la velocidad de llegada y la proporción que conserva el balance después de conmutar. El barrido reportado cuantifica la robustez del estabilizador en simulación.
 
 
+## Video de Control Final
 <video controls playsinline preload="metadata" style="width: 100%; height: auto;">
   <source src="{{ '/assets/ResultadoPendulo.mp4' | relative_url }}" type="video/mp4">
 </video>
