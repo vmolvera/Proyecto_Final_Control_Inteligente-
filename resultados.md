@@ -6,7 +6,7 @@ nav_order: 7
 
 # 6. Resultados
 
-El DQN de balance recuperó la posición invertida en los dos ensayos A1 en simulación y mantuvo el péndulo invertido en el QUBE-Servo 3. El LQR sirvió como referencia experimental. El barrido paramétrico complementa estas pruebas al evaluar el desempeño del estabilizador ante variaciones de hasta ±2 % en el simulador.
+El DQN de balance recuperó la posición invertida en los dos ensayos A1 en simulación y mantuvo el péndulo invertido en el QUBE-Servo 3. Las gráficas experimentales muestran el balance medido, la comparación con el modelo no lineal y el filtrado del voltaje. El LQR sirvió como referencia experimental. El barrido paramétrico complementa estas pruebas al evaluar el desempeño del estabilizador ante variaciones de hasta ±2 % en el simulador.
 
 ## 6.1 Verificación de la política y resultados de simulación
 
@@ -27,17 +27,9 @@ Se analizaron los dos escenarios de la prueba A1. Se conservaron los pesos de **
 
 El péndulo inició a $10^\circ$ de la vertical invertida, con el brazo centrado y ambas velocidades nulas. El controlador corrigió el ángulo del péndulo con una excursión transitoria del brazo de aproximadamente **22.62°**. El péndulo se mantuvo cerca de la vertical después del transitorio, mientras que el brazo conservó un pequeño desplazamiento respecto al centro.
 
-![Prueba A1 desde diez grados. Trazas de ángulo de péndulo, ángulo de brazo y voltaje del motor]({{ '/assets/images/dqn-a1-desviacion.png' | relative_url }})
-
-*Figura 6.1. Respuesta simulada de balance desde una desviación de 10°. Gráfica del ensayo A1.*
-
 ### 6.2.2 Recuperación ante una perturbación de velocidad
 
 El sistema inició en el equilibrio invertido. En $t=2$ s se añadió un incremento de **2.5 rad/s** a $\dot\alpha$. El DQN recuperó el balance con una excursión del brazo mayor que en el ensayo anterior. En los dos casos, los cambios escalonados de $V_m$ corresponden a la selección entre niveles discretos de voltaje.
-
-![Prueba A1 con perturbación a los dos segundos. Trazas de ambos ángulos y del voltaje de control]({{ '/assets/images/dqn-a1-perturbacion.png' | relative_url }})
-
-*Figura 6.2. Respuesta simulada a un incremento de velocidad angular a los 2 s. Gráfica del ensayo A1.*
 
 | Métrica | Desviación inicial de 10° | Perturbación a los 2 s |
 |---|---:|---:|
@@ -59,7 +51,39 @@ El incremento de velocidad produjo una excursión del brazo **13.80° mayor** qu
 | **DQN de balance** | El DQN mantuvo el péndulo en la posición invertida en el QUBE-Servo 3. | Balance observado en el equipo físico. |
 | **Levantamiento y balance** | El supervisor gestiona la transferencia entre el agente de *swing-up* y el estabilizador al entrar en la región de captura. | El resultado cuantitativo de captura y balance tras la conmutación queda pendiente. |
 
-El resultado experimental del DQN corresponde al **balance en la posición invertida**. En la grabación del equipo, el péndulo permanece cerca de la vertical durante el tramo final. La observación es cualitativa. Para comparar el tiempo de recuperación, el RMS angular y el esfuerzo de control del DQN y del LQR en condiciones equivalentes se requieren registros sincronizados de $\theta$, $\alpha$, las velocidades estimadas y $V_m$.
+Las gráficas de la corrida experimental del 1 de diciembre de 2026 muestran el intervalo aproximado de **30.0 a 31.8 s**. En esta ventana, el péndulo se mantiene cerca de la vertical invertida. Se usa $\alpha$ para el ángulo del péndulo, $\theta$ para el ángulo del brazo y $V_m$ para el voltaje del motor.
+
+### 6.3.1 Balance en el equipo físico
+
+![Registro experimental del ángulo del péndulo, el ángulo del brazo y el voltaje del motor]({{ '/assets/images/qube-balance-experimental.jpg' | relative_url }})
+
+*Figura 6.1. Respuesta del QUBE-Servo 3 durante el tramo de balance registrado.*
+
+El ángulo del péndulo oscila alrededor de $0^\circ$ y el voltaje medido se mantiene aproximadamente entre **−1 y +1 V** en el intervalo mostrado. La captura presenta como no disponibles el tiempo de subida y el RMS del temblor. La figura documenta el balance observado en la ventana y las señales trazadas.
+
+### 6.3.2 Validación del modelo con el voltaje medido
+
+![Ángulos medidos y estimados por el modelo no lineal al aplicar el voltaje medido]({{ '/assets/images/qube-validacion-modelo.jpg' | relative_url }})
+
+*Figura 6.2. Comparación de los ángulos medidos con los del modelo no lineal oficial, alimentado con el voltaje registrado.*
+
+La gráfica reporta un error RMS de **0.75° para el brazo** y **0.73° para el péndulo**. Estas cifras corresponden a la diferencia entre las señales medidas y las del modelo para la prueba con voltaje medido.
+
+### 6.3.3 Comparación en lazo cerrado con la misma red
+
+![Comparación de los ángulos y el voltaje del QUBE físico frente al modelo no lineal con la misma red DQN]({{ '/assets/images/qube-real-vs-modelo-dqn.jpg' | relative_url }})
+
+*Figura 6.3. QUBE-Servo 3 real y modelo no lineal oficial bajo la misma política DQN.*
+
+El péndulo permanece cerca de la vertical en ambas trazas. En el tramo mostrado se aprecia una diferencia en la posición del brazo y en la secuencia de voltaje. Esta prueba compara las respuestas en lazo cerrado con la misma red.
+
+### 6.3.4 Voltaje ordenado y voltaje filtrado
+
+![Voltaje ordenado por la red antes del filtro y voltaje filtrado enviado al motor]({{ '/assets/images/qube-voltaje-filtrado.jpg' | relative_url }})
+
+*Figura 6.4. Comparación del voltaje ordenado por la red con la señal filtrada enviada al motor.*
+
+Los paneles muestran prácticamente la misma ventana temporal, aunque lleven etiquetas distintas. La figura permite observar cómo se suavizan algunas transiciones del voltaje. Para comparar cuantitativamente DQN y LQR se requieren registros sincronizados de ambos controladores bajo condiciones equivalentes.
 
 ## 6.4 Análisis complementario de robustez en simulación
 {: #robustez-simulacion }
