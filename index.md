@@ -29,16 +29,6 @@ Este portafolio documenta el desarrollo de un sistema de **control inteligente m
 
 ---
 
-## Demostración experimental
-
-Como evidencia del funcionamiento del sistema desarrollado, se realizaron diferentes pruebas físicas del **Quanser QUBE-Servo 3**.
-
-Las grabaciones permiten observar diferentes etapas de la ejecución y validación experimental del sistema.
-
-**[▶ Ver videos de las pruebas experimentales](https://github.com/vmolvera/Evaluaci-n1_Control_Inteligente/tree/main/assets/videos)**
-
----
-
 ## Objetivos principales
 
 El desarrollo de la evaluación comprende tres etapas principales:
